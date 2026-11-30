@@ -6,7 +6,7 @@
 <title>図書検索システム</title>
 <!-- 接続設定：spItemUrl / webUrl / listId を接続テストで成功した値に変更。
  select は次の順番を維持して、実際の内部名に変更するだけでOK。
- 図書番号、図書名、著者、出版社、保管課室 の順。 -->
+ 図書番号、図書名、年版・号等、著者、出版社、出版年月日、保管課室、保管棚 の順。 -->
 <script type="application/json" class="ka-livedata-manifest">
 [
   {
@@ -14,13 +14,13 @@
     "spItemUrl": "list:https://YOURTENANT.sharepoint.com/sites/YOURSITE/00000000-0000-0000-0000-000000000000",
     "webUrl": "https://YOURTENANT.sharepoint.com/sites/YOURSITE",
     "listId": "00000000-0000-0000-0000-000000000000",
-    "select": ["BookNo", "Title", "Author", "Publisher", "Office"],
+    "select": ["BookNo", "Title", "Edition", "Author", "Publisher", "PublishDate", "Office", "Shelf"],
     "top": 100000
   }
 ]
 </script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#24364a;font:15px/1.6 "Yu Gothic UI",Meiryo,system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:24px 26px 40px}header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}h1{margin:0;color:#153c60;font-size:27px;letter-spacing:.03em}h2{font-size:17px;margin:0 0 14px}p{margin:0}.muted{color:#526579;font-size:13px}.panel{background:white;border:1px solid #dce4ec;border-radius:10px;padding:20px;margin-bottom:16px}.data-info{font-size:13px;color:#526579;margin:0 0 14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.data-info .warning{flex-basis:100%}.error{color:#a12525;overflow-wrap:anywhere;white-space:pre-wrap}.warning{color:#805400;background:#fff7e5;border-left:3px solid #c38a24;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}.fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}label{display:block;font-weight:600;margin-bottom:5px}input{width:100%;min-width:0;padding:11px 12px;border:1px solid #9cabbc;border-radius:6px;background:#fff;color:inherit;font:inherit}input:focus,button:focus-visible{outline:3px solid #8dbce5;outline-offset:2px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px;align-items:center}button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #245780;background:#245780;color:#fff;border-radius:6px;padding:9px 20px}button.secondary{background:#fff;color:#245780;border-color:#a2b6c8}button:disabled{opacity:.45;cursor:default}.resultbar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:12px}.resultbar h2{margin:0}.resultcount{font-weight:700;font-variant-numeric:tabular-nums;color:#153c60}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid #e2e8ee;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf0f6;color:#254661;font-size:14px}td:first-child{white-space:nowrap}td:nth-child(2){font-weight:600}tbody tr:nth-child(even){background:#f8fafc}tbody tr:hover{background:#edf5fc}th:nth-child(1){width:13%}th:nth-child(2){width:39%}th:nth-child(3),th:nth-child(4),th:nth-child(5){width:16%}.empty{padding:38px 10px;text-align:center;color:#627488;background:#f8fafc;border:1px dashed #d8e2ec;border-radius:6px}.pager{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}.pager button{padding:6px 14px}[hidden]{display:none!important}@media(max-width:700px){main{padding:16px 12px 25px}.panel{padding:15px}.fields{grid-template-columns:1fr}h1{font-size:23px}}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#24364a;font:15px/1.6 "Yu Gothic UI",Meiryo,system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:24px 26px 40px}header{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}h1{margin:0;color:#153c60;font-size:27px;letter-spacing:.03em}h2{font-size:17px;margin:0 0 14px}p{margin:0}.muted{color:#526579;font-size:13px}.panel{background:white;border:1px solid #dce4ec;border-radius:10px;padding:20px;margin-bottom:16px}.data-info{font-size:13px;color:#526579;margin:0 0 14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.data-info .warning{flex-basis:100%}.error{color:#a12525;overflow-wrap:anywhere;white-space:pre-wrap}.warning{color:#805400;background:#fff7e5;border-left:3px solid #c38a24;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;margin-top:10px}.fields{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}label{display:block;font-weight:600;margin-bottom:5px}input{width:100%;min-width:0;padding:11px 12px;border:1px solid #9cabbc;border-radius:6px;background:#fff;color:inherit;font:inherit}input:focus,button:focus-visible{outline:3px solid #8dbce5;outline-offset:2px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px;align-items:center}button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #245780;background:#245780;color:#fff;border-radius:6px;padding:9px 20px}button.secondary{background:#fff;color:#245780;border-color:#a2b6c8}button:disabled{opacity:.45;cursor:default}.resultbar{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:12px}.resultbar h2{margin:0}.resultcount{font-weight:700;font-variant-numeric:tabular-nums;color:#153c60}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:1040px;text-align:left}th,td{padding:10px 12px;border-bottom:1px solid #e2e8ee;vertical-align:top;overflow-wrap:anywhere}th{background:#eaf0f6;color:#254661;font-size:14px}td:first-child{white-space:nowrap}td:nth-child(2){font-weight:600}tbody tr:nth-child(even){background:#f8fafc}tbody tr:hover{background:#edf5fc}th:nth-child(1){width:9%}th:nth-child(2){width:28%}th:nth-child(3){width:10%}th:nth-child(4),th:nth-child(5){width:13%}th:nth-child(6){width:11%}th:nth-child(7){width:9%}th:nth-child(8){width:7%}.empty{padding:38px 10px;text-align:center;color:#627488;background:#f8fafc;border:1px dashed #d8e2ec;border-radius:6px}.pager{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}.pager button{padding:6px 14px}[hidden]{display:none!important}@media(max-width:700px){main{padding:16px 12px 25px}.panel{padding:15px}.fields{grid-template-columns:1fr}h1{font-size:23px}}
 </style>
 </head>
 <body>
@@ -41,7 +41,7 @@
 <section class="panel" aria-label="検索結果">
 <div class="resultbar"><h2>検索結果</h2><span id="resultcount" class="resultcount" role="status" hidden></span></div>
 <div id="empty" class="empty">検索条件を入力してください。</div>
-<div class="tablewrap" id="tablewrap" hidden><table><thead><tr><th scope="col">図書番号</th><th scope="col">図書名</th><th scope="col">著者</th><th scope="col">出版社</th><th scope="col">保管課室</th></tr></thead><tbody id="body"></tbody></table></div>
+<div class="tablewrap" id="tablewrap" hidden><table><thead><tr><th scope="col">図書番号</th><th scope="col">図書名</th><th scope="col">年版・号等</th><th scope="col">著者</th><th scope="col">出版社</th><th scope="col">出版年月日</th><th scope="col">保管課室</th><th scope="col">保管棚</th></tr></thead><tbody id="body"></tbody></table></div>
 <div class="pager" id="pager" hidden><button type="button" class="secondary" id="prev">前へ</button><span class="muted" id="page"></span><button type="button" class="secondary" id="next">次へ</button></div>
 </section>
 </main>
@@ -62,7 +62,7 @@ function fail(msg){
 }
 function warn(msg){$('warning').hidden=false;$('warning').textContent=msg;}
 function init(data){
- rows=data;keys=rows.map(r=>[norm(r[1]),norm(r[2]),norm(r[3])]);
+ rows=data;keys=rows.map(r=>[norm(r[1]),norm(r[3]),norm(r[4])]);
  $('status').textContent='検索対象：'+fmt(rows.length)+' 件';
  $('stamp').textContent='読込時刻：'+new Date().toLocaleString('ja-JP');
  [...fields,'search','clear'].forEach(id=>$(id).disabled=false);
@@ -91,7 +91,7 @@ try{
  const placeholder=cfg.webUrl.includes('YOURTENANT')||cfg.listId==='00000000-0000-0000-0000-000000000000';
  if(parent!==window)$('refresh').disabled=false;
  if(placeholder){fail('HTML冒頭の spItemUrl、webUrl、listId を実際の値に変更してください。');return;}
- if(!Array.isArray(cfg.select)||cfg.select.length!==5||new Set(cfg.select).size!==5)throw new Error('select に5つの異なる内部列名を指定してください。');
+ if(!Array.isArray(cfg.select)||cfg.select.length!==8||new Set(cfg.select).size!==8)throw new Error('select に8つの異なる内部列名を指定してください。');
  const entry=(window.__LD_RESULTS__||{})[cfg.spItemUrl];
  if(!entry){fail('図書データを受信できませんでした。公開されたSharePointのHTMLページから開いてください。');return;}
  if(entry.error){fail('LiveData取得エラー：'+entry.error+(entry.errorCode?' ('+entry.errorCode+')':''));return;}
