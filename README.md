@@ -33,6 +33,7 @@
 a{color:#245780;text-decoration:underline;text-underline-offset:2px}a:hover{color:#123c65}
 .field-label{display:block;font-weight:600}.search-fields .editor-field{flex:.65;min-width:160px}.date-range{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.date-range label span{font-size:12px;font-weight:400;color:#526579}.date-separator{padding-bottom:9px}.date-range input{min-width:145px}#searchTable th:last-child,#searchTable td:last-child{white-space:nowrap;min-width:140px}#searchTable td.path-cell{min-width:280px;max-width:600px;overflow-wrap:anywhere}.source-list label{min-width:150px}summary{cursor:pointer;font-weight:600}
 .diagnostic-block{margin-top:16px;padding-top:16px;border-top:1px solid #dce4ec}.diagnostic-block details{margin-top:12px}
+.search-actions{align-items:center}.search-counts{margin-left:auto;display:flex;align-items:baseline;justify-content:flex-end;gap:8px 24px;flex-wrap:wrap;font-size:13px;color:#526579;font-variant-numeric:tabular-nums}.search-counts strong{font-size:16px;color:#153c60;margin-left:6px;white-space:nowrap}.search-counts span{white-space:nowrap}@media(max-width:650px){.search-counts{flex:1 0 100%;justify-content:flex-end}}
 </style>
 </head>
 <body>
@@ -49,17 +50,9 @@ a{color:#245780;text-decoration:underline;text-underline-offset:2px}a:hover{colo
 <label class="keyword editor-field">最終更新者<input id="editor" type="search" placeholder="例：山田" disabled></label>
 <div class="date-field"><span class="field-label">最終更新日時（期間指定）</span><div class="date-range"><label><span>開始日</span><input id="dateFrom" type="date" disabled></label><span class="date-separator">～</span><label><span>終了日</span><input id="dateTo" type="date" disabled></label></div></div>
 </div>
-<div class="actions"><button id="search" type="button" disabled>検索する</button><button id="clear" type="button" class="secondary">クリア</button></div>
-<p class="muted">ファイルパス・最終更新者は部分一致（空白区切りAND固定）。入力された条件同士もAND。日付は日本時間で開始日・終了日を含み、片方だけの指定も可能です。検索時の再通信はありません。</p>
+<div class="actions search-actions"><button id="search" type="button" disabled>検索する</button><button id="clear" type="button" class="secondary">クリア</button><div class="search-counts" role="status" aria-live="polite"><span>検索対象行数<strong id="searchCount">—</strong></span><span>該当件数<strong id="hitCount">—</strong></span></div></div>
+<p class="muted">ファイルパス・最終更新者は部分一致（空白区切りAND固定）。入力された条件同士もAND。日付は日本時間で開始日・終了日を含み、片方だけの指定も可能です。検索時の再通信はありません。リンクを別タブで開くには右クリックして「新しいタブでリンクを開く」を選択してください。</p>
 <p id="searchNotice" role="status"></p>
-<div class="metrics">
-<div class="metric">検索対象行数<strong id="searchCount">—</strong></div>
-<div class="metric">検索用文字列の準備時間<strong id="prepTime">—</strong></div>
-<div class="metric">該当件数<strong id="hitCount">—</strong></div>
-<div class="metric">検索処理時間<strong id="searchTime">—</strong></div>
-<div class="metric">結果表の生成時間<strong id="renderTime">—</strong></div>
-</div>
-<p class="muted">検索処理時間は検索条件の照合・該当行の収集時間です。検索用文字列・日付の初回準備時間は別に表示します。結果表の生成時間は全列復元・DOM更新まで（画面描画完了は含みません）。通信時間は含みません。</p>
 <div id="searchResults" hidden><div class="scroll"><table id="searchTable"><thead><tr id="searchHeader"></tr></thead><tbody id="searchBody"></tbody></table></div>
 <div class="pager"><button id="prev" class="secondary" type="button">前へ</button><span id="pageInfo"></span><button id="next" class="secondary" type="button">次へ</button></div></div>
 </section>
@@ -82,7 +75,7 @@ a{color:#245780;text-decoration:underline;text-underline-offset:2px}a:hover{colo
 </div>
 <p class="muted">解析時間にSharePoint側の事前取得・通信時間は含まれません。容量は元ファイルのサイズや実メモリ使用量ではありません。</p><p id="warning" hidden></p>
 </div>
-<div class="diagnostic-block"><h2>詳細ログ</h2><pre id="diagnostics">—</pre><p class="muted">外部通信・書き込み・IndexedDBへの保存は行いません。リンクはクリック時のみ新しいタブで開きます。診断情報には取得先の名称を表示します。</p></div></details></section>
+<div class="diagnostic-block"><h2>詳細ログ</h2><pre id="diagnostics">—</pre><p class="muted">外部通信・書き込み・IndexedDBへの保存は行いません。リンクには新しいタブの指定を設定していますが、SharePoint側の制御により同じタブで開く場合があります。診断情報には取得先の名称を表示します。</p></div></details></section>
 </main>
 <script>
 (function(){
@@ -150,7 +143,7 @@ function makeUrl(f,path){
 }
 function addLink(td,href,label){
  if(!href){td.textContent=label;return;}
- const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;td.appendChild(a);
+ const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.title='新しいタブで開く場合は右クリックから「新しいタブでリンクを開く」を選択';a.textContent=label;td.appendChild(a);
 }
 function columnDefs(headers,maxCols){
  const seen=new Map(),out=[];
@@ -166,7 +159,7 @@ const files=[],checks=new Map(),libraries=new Map(),pageSize=100;
 let selectedFiles=[],searchable=[],displayCols=[],matchGroups=[],hitTotal=0,page=0;
 function cell(tr,tag,text){const el=document.createElement(tag);el.textContent=String(text??'');if(tag==='th')el.scope='col';tr.appendChild(el);return el;}
 function fileRow(name,state,count='—',cols='—',size='—',elapsed='—',note='',cls=''){const tr=document.createElement('tr');[name,state,count,cols,size,elapsed,note].forEach((v,i)=>{const td=cell(tr,'td',v);if(i===1)td.className=cls;});$('fileBody').appendChild(tr);}
-function resetResults(){matchGroups=[];hitTotal=0;page=0;$('searchResults').hidden=true;$('searchBody').replaceChildren();$('searchHeader').replaceChildren();for(const id of ['hitCount','searchTime','renderTime'])$(id).textContent='—';}
+function resetResults(){matchGroups=[];hitTotal=0;page=0;$('searchResults').hidden=true;$('searchBody').replaceChildren();$('searchHeader').replaceChildren();$('hitCount').textContent='—';}
 // Python側のライブラリ名列からグループ化する。ファイル名には依存しない。
 const LIBRARY_COL='ライブラリ名', PATH_COL='ファイルパス', EDITOR_COL='最終更新者', DATE_COL='最終更新日時';
 function classifyFile(f){
@@ -205,7 +198,7 @@ function prepare(){
  displayCols=unionCols(selectedFiles).filter(c=>!['取得元JSON','データ行番号'].includes(c.label));
  for(const f of files)if(!checks.get(f.library)?.checked)f.keys={};
  const count=selectedFiles.reduce((a,f)=>a+f.count,0),enabled=count>0;
- $('searchCount').textContent=fmt(count)+' 件';$('prepTime').textContent='—';
+ $('searchCount').textContent=fmt(count)+' 件';
  for(const id of [...conditionIds,'search'])$(id).disabled=!enabled;
  $('searchNotice').textContent=enabled?'検索条件を入力してください。':'検索対象ライブラリを選択してください。';
 }
@@ -260,7 +253,7 @@ function findMatches(f,cond){
  return result;
 }
 function renderResults(){
- const start=performance.now(),body=$('searchBody'),header=$('searchHeader');body.replaceChildren();header.replaceChildren();
+ const body=$('searchBody'),header=$('searchHeader');body.replaceChildren();header.replaceChildren();
  for(const c of displayCols)cell(header,'th',c.label);cell(header,'th','保存先フォルダ');
  const from=page*pageSize,to=Math.min(from+pageSize,hitTotal),frag=document.createDocumentFragment();let base=0;
  for(const group of matchGroups){
@@ -275,27 +268,26 @@ function renderResults(){
   }
   base=end;if(base>=to)break;
  }
- body.appendChild(frag);$('searchResults').hidden=hitTotal===0;$('pageInfo').textContent=hitTotal?fmt(from+1)+' ～ '+fmt(to)+' / '+fmt(hitTotal)+' 件':'';$('prev').disabled=page===0;$('next').disabled=to>=hitTotal;$('renderTime').textContent=ms(performance.now()-start);
+ body.appendChild(frag);$('searchResults').hidden=hitTotal===0;$('pageInfo').textContent=hitTotal?fmt(from+1)+' ～ '+fmt(to)+' / '+fmt(hitTotal)+' 件':'';$('prev').disabled=page===0;$('next').disabled=to>=hitTotal;
 }
 function searchPaths(){
  if(!searchable.length)return;
  const rawFrom=$('dateFrom').value,rawTo=$('dateTo').value;
  const cond={path:terms($('keyword').value),editor:terms($('editor').value),dateActive:!!(rawFrom||rawTo),from:rawFrom?dayKey(rawFrom):0,to:rawTo?dayKey(rawTo):99991231};
- resetResults();$('prepTime').textContent='—';
+ resetResults();
  if($('dateFrom').validity.badInput||$('dateTo').validity.badInput||(rawFrom&&!cond.from)||(rawTo&&!cond.to)||cond.from>cond.to){$('searchNotice').textContent='最終更新日時の開始日・終了日を確認してください（開始日 ≦ 終了日）。';return;}
  if(!cond.path.length&&!cond.editor.length&&!cond.dateActive){$('searchNotice').textContent='ファイルパス・最終更新者・最終更新日時のいずれかを指定してください。';return;}
- const prep=performance.now();for(const f of searchable)ensureKeys(f,cond);$('prepTime').textContent=ms(performance.now()-prep);
- const start=performance.now();let checked=0,invalid=0;
- for(const f of searchable){const rows=findMatches(f,cond);matchGroups.push({file:f,rows});hitTotal+=rows.length;checked+=f.count;if(cond.dateActive)invalid+=f.keys.invalidDates;}
- $('searchTime').textContent=ms(performance.now()-start);$('hitCount').textContent=fmt(hitTotal)+' 件';
- const n=new Set(searchable.map(f=>f.library)).size;
- $('searchNotice').textContent=(hitTotal?'検索完了':'該当するデータはありません')+'（'+fmt(n)+' ライブラリ・全 '+fmt(checked)+' 行を照合）。'+(invalid?'\n最終更新日時が空欄または解析できない '+fmt(invalid)+' 行は期間検索の対象外です。':'');
+ for(const f of searchable)ensureKeys(f,cond);
+ let invalid=0;
+ for(const f of searchable){const rows=findMatches(f,cond);matchGroups.push({file:f,rows});hitTotal+=rows.length;if(cond.dateActive)invalid+=f.keys.invalidDates;}
+ $('hitCount').textContent=fmt(hitTotal)+' 件';
+ $('searchNotice').textContent=(hitTotal?'検索完了。':'該当するデータはありません。')+(invalid?'\n最終更新日時が空欄または解析できない '+fmt(invalid)+' 行は期間検索の対象外です。':'');
  renderResults();
 }
 $('selectAll').addEventListener('click',()=>{for(const c of checks.values())c.checked=true;prepare();});$('selectNone').addEventListener('click',()=>{for(const c of checks.values())c.checked=false;prepare();});
 $('search').addEventListener('click',searchPaths);
 for(const id of conditionIds)$(id).addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&!$('search').disabled){e.preventDefault();searchPaths();}});
-$('clear').addEventListener('click',()=>{for(const id of conditionIds)$(id).value='';resetResults();$('prepTime').textContent='—';$('searchNotice').textContent=searchable.length?'検索条件を入力してください。':'検索対象ライブラリを選択してください。';if(!$('keyword').disabled)$('keyword').focus();});
+$('clear').addEventListener('click',()=>{for(const id of conditionIds)$(id).value='';resetResults();$('searchNotice').textContent=searchable.length?'検索条件を入力してください。':'検索対象ライブラリを選択してください。';if(!$('keyword').disabled)$('keyword').focus();});
 $('prev').addEventListener('click',()=>{if(page>0){page--;renderResults();}});$('next').addEventListener('click',()=>{if((page+1)*pageSize<hitTotal){page++;renderResults();}});
 $('refresh').disabled=parent===window;$('refresh').addEventListener('click',()=>{if(parent===window)return;$('refresh').disabled=true;status('','再取得を要求しました。','更新されない場合はSharePointのページを再読み込みしてください。');parent.postMessage({type:'ka-html-viewer-refresh'},'*');});
 try{
