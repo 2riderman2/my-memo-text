@@ -32,32 +32,15 @@
 .source-list{display:flex;gap:8px 16px;flex-wrap:wrap;margin:12px 0}.source-list label{display:flex;gap:7px;align-items:flex-start;border:1px solid #dce4ec;padding:8px 12px;border-radius:5px;background:#f8fafc;overflow-wrap:anywhere}.source-list input{margin-top:5px;accent-color:#245780}.source-list small{display:block;color:#526579}.file-ok{color:#17603d}.file-fail{color:#a12424}.file-warn{color:#805400}#fileTable{min-width:720px}#searchTable th,#searchTable td{min-width:110px;max-width:460px;white-space:pre-wrap}#searchTable th{position:sticky;top:0}#searchTable{width:max-content;min-width:100%}#warning{white-space:pre-wrap;color:#805400}select{font:inherit;max-width:100%}.scroll{max-width:100%}
 a{color:#245780;text-decoration:underline;text-underline-offset:2px}a:hover{color:#123c65}
 .field-label{display:block;font-weight:600}.search-fields .editor-field{flex:.65;min-width:160px}.date-range{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.date-range label span{font-size:12px;font-weight:400;color:#526579}.date-separator{padding-bottom:9px}.date-range input{min-width:145px}#searchTable th:last-child,#searchTable td:last-child{white-space:nowrap;min-width:140px}#searchTable td.path-cell{min-width:280px;max-width:600px;overflow-wrap:anywhere}.source-list label{min-width:150px}summary{cursor:pointer;font-weight:600}
+.diagnostic-block{margin-top:16px;padding-top:16px;border-top:1px solid #dce4ec}.diagnostic-block details{margin-top:12px}
 </style>
 </head>
 <body>
 <main>
 <h1>SharePoint ファイル横断検索・速度テスト</h1>
 <p class="muted">LiveData方式 / ライブラリ別検索 / 部分一致・期間指定 / 読み取り専用</p>
-<section class="panel">
-<h2>1. 接続結果</h2>
-<div id="status" role="status">データを確認しています。</div><p id="detail"></p>
-<button id="refresh" type="button" disabled>最新データを再取得</button>
-<p class="muted">SharePointが事前取得したデータを検査します。チェックボックスは取得済みデータの検索対象を選ぶもので、通信量を制御するものではありません。先頭の設定に指定した全ファイルが事前取得の対象になります。</p>
-<details><summary>ファイル別の取得・解析結果</summary><div class="scroll"><table id="fileTable"><thead><tr><th>JSONファイル</th><th>取得・解析結果</th><th>行数</th><th>列数</th><th>UTF-8換算容量</th><th>解析時間</th><th>備考</th></tr></thead><tbody id="fileBody"></tbody></table></div></details>
-</section>
-<section class="panel" id="result" hidden>
-<h2>2. 取得データの概要</h2>
-<div class="metrics">
-<div class="metric">読み込み成功ファイル数<strong id="files">—</strong></div>
-<div class="metric">データ行数<strong id="count">—</strong></div>
-<div class="metric">統合見出しの列数<strong id="cols">—</strong></div>
-<div class="metric">受信テキストのUTF-8換算容量<strong id="size">—</strong></div>
-<div class="metric">JSON解析・構造検証時間（合計）<strong id="elapsed">—</strong></div>
-</div>
-<p class="muted">解析時間にSharePoint側の事前取得・通信時間は含まれません。容量は元ファイルのサイズや実メモリ使用量ではありません。</p><p id="warning" hidden></p>
-</section>
 <section class="panel" id="searchPanel" hidden>
-<h2>3. 検索条件</h2>
+<h2>検索条件</h2>
 <p><strong>検索対象ライブラリ</strong></p>
 <div class="actions"><button id="selectAll" type="button" class="secondary">すべて選択</button><button id="selectNone" type="button" class="secondary">すべて解除</button></div>
 <div id="sources" class="source-list"></div>
@@ -80,7 +63,26 @@ a{color:#245780;text-decoration:underline;text-underline-offset:2px}a:hover{colo
 <div id="searchResults" hidden><div class="scroll"><table id="searchTable"><thead><tr id="searchHeader"></tr></thead><tbody id="searchBody"></tbody></table></div>
 <div class="pager"><button id="prev" class="secondary" type="button">前へ</button><span id="pageInfo"></span><button id="next" class="secondary" type="button">次へ</button></div></div>
 </section>
-<section class="panel"><details><summary>診断情報</summary><pre id="diagnostics">—</pre><p class="muted">外部通信・書き込み・IndexedDBへの保存は行いません。リンクはクリック時のみ開きます。診断情報には取得先の名称を表示します。</p></details></section>
+<section class="panel"><details id="diagnosticPanel"><summary>診断情報</summary>
+<div class="diagnostic-block">
+<h2>接続結果</h2>
+<div id="status" role="status">データを確認しています。</div><p id="detail"></p>
+<button id="refresh" type="button" disabled>最新データを再取得</button>
+<p class="muted">SharePointが事前取得したデータを検査します。チェックボックスは取得済みデータの検索対象を選ぶもので、通信量を制御するものではありません。先頭の設定に指定した全ファイルが事前取得の対象になります。</p>
+<details><summary>ファイル別の取得・解析結果</summary><div class="scroll"><table id="fileTable"><thead><tr><th>JSONファイル</th><th>取得・解析結果</th><th>行数</th><th>列数</th><th>UTF-8換算容量</th><th>解析時間</th><th>備考</th></tr></thead><tbody id="fileBody"></tbody></table></div></details>
+</div>
+<div class="diagnostic-block" id="result" hidden>
+<h2>取得データの概要</h2>
+<div class="metrics">
+<div class="metric">読み込み成功ファイル数<strong id="files">—</strong></div>
+<div class="metric">データ行数<strong id="count">—</strong></div>
+<div class="metric">統合見出しの列数<strong id="cols">—</strong></div>
+<div class="metric">受信テキストのUTF-8換算容量<strong id="size">—</strong></div>
+<div class="metric">JSON解析・構造検証時間（合計）<strong id="elapsed">—</strong></div>
+</div>
+<p class="muted">解析時間にSharePoint側の事前取得・通信時間は含まれません。容量は元ファイルのサイズや実メモリ使用量ではありません。</p><p id="warning" hidden></p>
+</div>
+<div class="diagnostic-block"><h2>詳細ログ</h2><pre id="diagnostics">—</pre><p class="muted">外部通信・書き込み・IndexedDBへの保存は行いません。リンクはクリック時のみ新しいタブで開きます。診断情報には取得先の名称を表示します。</p></div></details></section>
 </main>
 <script>
 (function(){
@@ -89,7 +91,7 @@ const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('ja-JP');
 const ms=n=>n.toFixed(2)+' ms';
 const mib=n=>(n/1048576).toFixed(3)+' MiB';
-const status=(cls,msg,detail='')=>{$('status').className=cls;$('status').textContent=msg;$('detail').textContent=detail;};
+const status=(cls,msg,detail='')=>{$('status').className=cls;$('status').textContent=msg;$('detail').textContent=detail;if(cls==='err'||cls==='warn')$('diagnosticPanel').open=true;};
 const diag=[];
 function log(s){diag.push(s);$('diagnostics').textContent=diag.join('\n');}
 const normalize=v=>String(v??'').normalize('NFKC').toLowerCase();
@@ -148,7 +150,7 @@ function makeUrl(f,path){
 }
 function addLink(td,href,label){
  if(!href){td.textContent=label;return;}
- const a=document.createElement('a');a.href=href;a.textContent=label;td.appendChild(a);
+ const a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label;td.appendChild(a);
 }
 function columnDefs(headers,maxCols){
  const seen=new Map(),out=[];
