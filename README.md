@@ -38,11 +38,11 @@ a{color:#245780;text-decoration:underline;text-underline-offset:2px}a:hover{colo
 .search-actions{align-items:center}.search-counts{margin-left:auto;display:flex;align-items:baseline;justify-content:flex-end;gap:8px 24px;flex-wrap:wrap;font-size:13px;color:#526579;font-variant-numeric:tabular-nums}.search-counts strong{font-size:16px;color:#153c60;margin-left:6px;white-space:nowrap}.search-counts span{white-space:nowrap}@media(max-width:650px){.search-counts{flex:1 0 100%;justify-content:flex-end}}
 #searchTable mark.search-hit{background:#ffe36b;color:#263238;font-weight:600;padding:0;border-radius:2px}#searchTable a mark.search-hit{text-decoration:underline;text-underline-offset:2px}
 
-/* Ver.8: 操作性・一覧性 */
+/* Ver.9: 操作性・一覧性 */
 main{padding:20px 24px}.panel{padding:16px 20px;margin:12px 0;box-shadow:0 2px 7px #153c6009}h1{font-size:24px}button{padding:6px 13px}.topline,.sectionline,.resultbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.topline{margin-bottom:5px}.version{font-size:12px;color:#526579}.load-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#526579;margin:6px 0 12px}.load-summary[data-state=ok]{color:#17603d}.load-summary[data-state=err]{color:#a12424}.load-summary[data-state=warn]{color:#805400}.load-summary button{margin-left:auto}.compact{font-size:13px;padding:4px 10px}.sectionline h2{margin:0}.source-list{margin:8px 0 14px;gap:6px}.source-list label{padding:5px 10px;min-width:0;align-items:center}.source-list input{margin:0}.source-list small{font-size:11px}.filters{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}.choice-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.choice-line .field-label{min-width:110px;font-size:14px}.choice-line button{font-size:13px;padding:5px 10px;background:white;color:#245780;border-color:#b7c6d5}.choice-line button[aria-pressed=true]{background:#245780;color:white;border-color:#245780}.date-range input{font:inherit;padding:5px 8px;border:1px solid #9cabbc;border-radius:5px}.date-range input:disabled{background:#f3f6fa;color:#526579}.date-range label{font-size:13px}.search-actions{border-top:1px solid #e1e8ef;padding-top:12px;margin-bottom:5px}.resultbar{border-top:1px solid #dce4ec;padding-top:10px;margin:10px 0 4px}.resultbar h2{margin:0}.result-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.result-controls select,.pager input{border:1px solid #a9bacb;border-radius:5px;background:white;padding:5px 8px;color:#24364a;font:inherit;font-size:13px}.pager{margin:8px 0;gap:5px}.pager button{font-size:13px;padding:4px 9px}.pager input{width:70px;text-align:center}.pager .range{margin-right:auto;font-size:13px;color:#526579}.result-scroll{max-height:65vh;min-height:100px;overflow:auto;border:1px solid #dce4ec;border-radius:6px}#searchTable{border-collapse:separate;border-spacing:0;width:100%;min-width:100%}#searchTable th,#searchTable td{border:0;border-bottom:1px solid #dce4ec;border-right:1px solid #e7edf3;padding:9px 10px;max-width:460px;min-width:110px;white-space:normal}#searchTable th{z-index:1;background:#eaf0f6;box-shadow:0 1px 0 #dce4ec}#searchTable tbody tr:nth-child(even){background:#f6f9fc}#searchTable tbody tr:hover{background:#e8f1fa}#searchTable td.path-cell{min-width:300px;max-width:680px;width:52%;white-space:normal}.file-line{display:flex;gap:9px;align-items:flex-start}.file-icon{flex:0 0 32px;height:32px;display:grid;place-items:center;border-radius:5px;background:#65758a;color:#fff;font-size:10px;font-weight:700}.file-text{min-width:0;flex:1;overflow-wrap:anywhere}.file-name{font-size:15px;font-weight:650}.folder-path{font-size:12px;color:#526579;margin-top:3px;overflow-wrap:anywhere;white-space:pre-wrap}.sort-head{font:inherit;font-weight:650;padding:0;color:#24364a;background:none;border:0;text-align:left}.sort-head:disabled{opacity:1;cursor:default}.column-control{position:relative}.column-control summary{font-size:13px;border:1px solid #a9bacb;border-radius:5px;padding:5px 8px;background:#fff}.column-options{position:absolute;right:0;z-index:4;background:white;border:1px solid #a9bacb;box-shadow:0 4px 16px #153c6020;border-radius:6px;padding:10px;min-width:190px;max-height:250px;overflow:auto}.column-options label{display:block;font-size:13px;white-space:nowrap}.copy-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.copy-actions button{padding:2px 6px;font-size:11px}.copy-panel{margin:8px 0;padding:10px;border:1px solid #a9bacb;background:#f6f9fc;border-radius:6px}.copy-panel textarea{display:block;width:100%;font:13px/1.4 monospace;margin:5px 0}.notice-stale{color:#805400}.search-help{font-size:13px;color:#526579;margin:5px 0}.search-notice{font-size:13px}.sort-notice{font-size:13px;color:#526579;margin:4px 0}.diagnostic-block{margin-top:12px;padding-top:12px}#searchPanel[aria-busy=true]{cursor:progress}@media(max-width:650px){main{padding:10px}.panel{padding:12px}.result-scroll{max-height:60vh}.choice-line .field-label{width:100%}.source-list{gap:5px}.resultbar{align-items:flex-start}.pager .range{width:100%}.load-summary button{margin-left:0}}
-/* Ver.8: 収録データの最新更新日と取得状況 */
+/* Ver.9: 収録データの最新更新日と取得状況 */
 .header-meta{display:flex;align-items:baseline;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-left:auto}.latest-date{font-size:13px;color:#526579;font-variant-numeric:tabular-nums}.load-summary[data-state=info]{color:#245780}.file-info{color:#245780}#openHint{margin:3px 0 8px}#searchNotice{margin-bottom:3px}.info{color:#245780!important;border-color:#347ba8!important;background:#eff6fc!important}
-/* Ver.8: 条件変更時は前回の結果を保持し、操作のみ停止する。 */
+/* Ver.9: 条件変更時は前回の結果を保持し、操作のみ停止する。 */
 #searchResults.is-stale{opacity:.45;pointer-events:none;user-select:none;transition:opacity .12s ease}
 #searchNotice.notice-stale{background:#fff7e5;border-left:3px solid #bc871f;padding:8px 10px;border-radius:3px;color:#805400}
 .search-counts .previous-count{color:#805400}
@@ -51,16 +51,16 @@ main{padding:20px 24px}.panel{padding:16px 20px;margin:12px 0;box-shadow:0 2px 7
 </head>
 <body>
 <main>
-<div class="topline"><h1>SharePoint ファイル横断検索</h1><div class="header-meta"><span id="latestDate" class="latest-date" hidden></span><span class="version">Ver.8</span></div></div>
+<div class="topline"><h1>SharePoint ファイル横断検索</h1><div class="header-meta"><span id="latestDate" class="latest-date" hidden></span><span class="version">Ver.9</span></div></div>
 <div id="loadSummary" class="load-summary" role="status"><span id="loadText">データを確認しています…</span><button id="refreshTop" class="secondary compact" type="button" disabled>データ再取得</button></div>
 <section class="panel" id="searchPanel" aria-busy="false">
 <div class="sectionline"><h2>検索条件</h2><div><button id="selectAll" type="button" class="secondary compact" disabled>すべて選択</button> <button id="selectNone" type="button" class="secondary compact" disabled>すべて解除</button></div></div>
 <span class="field-label">検索対象ライブラリ</span><div id="sources" class="source-list"></div>
 <div class="search-fields">
-<label class="keyword">ファイル名・フォルダ名<input id="keyword" type="search" placeholder="例：会計 令和８年度" disabled></label>
-<label class="keyword editor-field">最終更新者<input id="editor" type="search" placeholder="例：山田" disabled></label>
+<label class="keyword">ファイル名・フォルダ名<input id="keyword" type="search" placeholder="例：会計 令和８年度 -旧版" disabled></label>
+<label class="keyword editor-field">最終更新者<input id="editor" type="search" placeholder="例：山田 -太郎" disabled></label>
 </div>
-<p class="search-help">複数のキーワードは空白で区切ってください（AND検索）。</p>
+<p class="search-help">空白区切りでAND検索。除外するキーワードの先頭に「-」を付けてください（例：会計 -旧版）。</p>
 <div class="filters">
 <div class="choice-line" id="periodChoices"><span class="field-label">最終更新日時</span><button type="button" data-period="all" aria-pressed="true" disabled>指定なし</button><button type="button" data-period="current" aria-pressed="false" disabled>今事務年度</button><button type="button" data-period="previous" aria-pressed="false" disabled>前事務年度</button><button type="button" data-period="older" aria-pressed="false" disabled>前々事務年度</button><button type="button" data-period="custom" aria-pressed="false" disabled>期間指定</button></div>
 <div class="date-range" id="dateRange" hidden><label>開始日 <input id="dateFrom" type="date" disabled></label><span>～</span><label>終了日 <input id="dateTo" type="date" disabled></label><span class="muted">日本時間・両端を含む（事務年度：7/1～翌6/30）</span></div>
@@ -286,7 +286,18 @@ function advanceLatestDay(value,max){
 }
 function showLatestDate(day){const el=$('latestDate');el.hidden=!day;const v=String(day);el.textContent=day?'収録データの最新更新日：'+v.slice(0,4)+'/'+v.slice(4,6)+'/'+v.slice(6,8):'';}
 function timeKey(value){return dateParts(value)?.time??null;}
-const terms=v=>normalize(v).trim().split(/\s+/).filter(Boolean);
+// 半角・全角ハイフンをNFKCで統一。単独の「-」は無視する。
+// 通常語を先に判定し、該当行だけ除外語を判定する。
+function terms(v){
+ const include=[],exclude=[];
+ for(const word of normalize(v).trim().split(/\s+/)){
+  if(!word||word==='-')continue;
+  if(word.startsWith('-'))exclude.push({text:word.slice(1),exclude:true});
+  else include.push({text:word,exclude:false});
+ }
+ return include.concat(exclude);
+}
+function matchesTerms(value,words){return words.every(t=>value.includes(t.text)!==t.exclude);}
 const conditionIds=['keyword','editor','dateFrom','dateTo'];
 const periodButtons=[...document.querySelectorAll('[data-period]')],typeButtons=[...document.querySelectorAll('[data-type]')];
 function setPeriod(mode){
@@ -371,19 +382,20 @@ function ensureKeys(f,cond){
 }
 function findMatches(f,cond){
  const result=[],k=f.keys,path=k.path,editor=k.editor;
- const folderHits=cond.path.length?path.folderKeys.map(v=>cond.path.map(t=>v.includes(t))):null;
- const crosses=cond.path.map(t=>t.includes('/'));
- const editorHits=cond.editor.length&&editor.dictionary?editor.values.map(v=>cond.editor.every(t=>v.includes(t))):null;
+ const folderHits=cond.path.length?path.folderKeys.map(v=>cond.path.map(t=>v.includes(t.text))):null;
+ const crosses=cond.path.map(t=>t.text.includes('/'));
+ const editorHits=cond.editor.length&&editor.dictionary?editor.values.map(v=>matchesTerms(v,cond.editor)):null;
  for(let i=0;i<f.count;i++){
   if(cond.types.size&&!cond.types.has(fileType(f.rows[i][f.target][1])))continue;
   if(cond.dateActive){const d=k.dates[i];if(!d||d<cond.from||d>cond.to)continue;}
-  if(cond.editor.length){if(editorHits?!editorHits[f.rows[i][f.editorCol]]:!cond.editor.every(t=>editor.values[i].includes(t)))continue;}
+  if(cond.editor.length){if(editorHits?!editorHits[f.rows[i][f.editorCol]]:!matchesTerms(editor.values[i],cond.editor))continue;}
   if(cond.path.length){
    const id=f.rows[i][f.target][0],name=path.names[i],hits=folderHits[id];let ok=true,full;
    for(let j=0;j<cond.path.length;j++){
-    const t=cond.path[j];if(hits[j]||name.includes(t))continue;
-    if(crosses[j]){if(full===undefined)full=path.folderKeys[id]+name;if(full.includes(t))continue;}
-    ok=false;break;
+    const t=cond.path[j];let found=hits[j]||name.includes(t.text);
+    // フォルダ末尾とファイル名をまたぐ一致も、通常語・除外語ともに判定。
+    if(!found&&crosses[j]){if(full===undefined)full=path.folderKeys[id]+name;found=full.includes(t.text);}
+    if(found===t.exclude){ok=false;break;}
    }
    if(!ok)continue;
   }
@@ -433,10 +445,10 @@ async function searchPaths(){
  resetResults();syncDisplayColumns();$('searchNotice').className='search-notice';
  const signature=conditionSignature();setBusy(true);$('searchNotice').textContent='検索中…';const start=performance.now();
  // 先に検索中の表示を描画する。以後はファイル単位でイベントループへ戻す。
- try{await new Promise(r=>setTimeout(r,30));highlightTerms={path:cond.path,editor:cond.editor};let invalid=0;
+ try{await new Promise(r=>setTimeout(r,30));highlightTerms={path:cond.path.filter(t=>!t.exclude).map(t=>t.text),editor:cond.editor.filter(t=>!t.exclude).map(t=>t.text)};let invalid=0;
  for(const f of searchable){ensureKeys(f,cond);const rows=findMatches(f,cond);matchGroups.push({file:f,rows});hitTotal+=rows.length;if(cond.dateActive)invalid+=f.keys.invalidDates;await new Promise(r=>setTimeout(r,0));}
  const searchMs=performance.now()-start;const sortStart=performance.now();sortResults();const sortMs=performance.now()-sortStart;searched=true;$('hitCount').textContent=fmt(hitTotal)+' 件';
- $('searchNotice').textContent=(hitTotal?'検索完了。':'取得済みデータ内に該当するファイルがありません。キーワードを減らす、検索対象ライブラリを増やす、期間を広げるなど、条件を変更してください。')+(partialLoad?' 一部未取得のため、取得できたデータのみ検索しています。':'')+(invalid?'\n最終更新日時が空欄または解析できない '+fmt(invalid)+' 行は期間検索の対象外です。':'');
+ $('searchNotice').textContent=(hitTotal?'検索完了。':'取得済みデータ内に該当するファイルがありません。キーワードや除外条件を減らす、検索対象ライブラリを増やす、期間を広げるなど、条件を変更してください。')+(partialLoad?' 一部未取得のため、取得できたデータのみ検索しています。':'')+(invalid?'\n最終更新日時が空欄または解析できない '+fmt(invalid)+' 行は期間検索の対象外です。':'');
  lastSignature=signature;lastNotice=$('searchNotice').textContent;
  $('openHint').hidden=hitTotal===0;
  const renderStart=performance.now();renderResults(true);log('検索：'+fmt(hitTotal)+' 件 / 検索 '+ms(searchMs)+' / 並べ替え '+ms(sortMs)+' / 描画 '+ms(performance.now()-renderStart));
@@ -510,4 +522,3 @@ try{
 </script>
 </body>
 </html>
-
