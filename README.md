@@ -38,20 +38,22 @@ a{color:#245780;text-decoration:underline;text-underline-offset:2px}a:hover{colo
 .search-actions{align-items:center}.search-counts{margin-left:auto;display:flex;align-items:baseline;justify-content:flex-end;gap:8px 24px;flex-wrap:wrap;font-size:13px;color:#526579;font-variant-numeric:tabular-nums}.search-counts strong{font-size:16px;color:#153c60;margin-left:6px;white-space:nowrap}.search-counts span{white-space:nowrap}@media(max-width:650px){.search-counts{flex:1 0 100%;justify-content:flex-end}}
 #searchTable mark.search-hit{background:#ffe36b;color:#263238;font-weight:600;padding:0;border-radius:2px}#searchTable a mark.search-hit{text-decoration:underline;text-underline-offset:2px}
 
-/* Ver.9: 操作性・一覧性 */
+/* Ver.10: 操作性・一覧性 */
 main{padding:20px 24px}.panel{padding:16px 20px;margin:12px 0;box-shadow:0 2px 7px #153c6009}h1{font-size:24px}button{padding:6px 13px}.topline,.sectionline,.resultbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.topline{margin-bottom:5px}.version{font-size:12px;color:#526579}.load-summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:#526579;margin:6px 0 12px}.load-summary[data-state=ok]{color:#17603d}.load-summary[data-state=err]{color:#a12424}.load-summary[data-state=warn]{color:#805400}.load-summary button{margin-left:auto}.compact{font-size:13px;padding:4px 10px}.sectionline h2{margin:0}.source-list{margin:8px 0 14px;gap:6px}.source-list label{padding:5px 10px;min-width:0;align-items:center}.source-list input{margin:0}.source-list small{font-size:11px}.filters{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}.choice-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.choice-line .field-label{min-width:110px;font-size:14px}.choice-line button{font-size:13px;padding:5px 10px;background:white;color:#245780;border-color:#b7c6d5}.choice-line button[aria-pressed=true]{background:#245780;color:white;border-color:#245780}.date-range input{font:inherit;padding:5px 8px;border:1px solid #9cabbc;border-radius:5px}.date-range input:disabled{background:#f3f6fa;color:#526579}.date-range label{font-size:13px}.search-actions{border-top:1px solid #e1e8ef;padding-top:12px;margin-bottom:5px}.resultbar{border-top:1px solid #dce4ec;padding-top:10px;margin:10px 0 4px}.resultbar h2{margin:0}.result-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.result-controls select,.pager input{border:1px solid #a9bacb;border-radius:5px;background:white;padding:5px 8px;color:#24364a;font:inherit;font-size:13px}.pager{margin:8px 0;gap:5px}.pager button{font-size:13px;padding:4px 9px}.pager input{width:70px;text-align:center}.pager .range{margin-right:auto;font-size:13px;color:#526579}.result-scroll{max-height:65vh;min-height:100px;overflow:auto;border:1px solid #dce4ec;border-radius:6px}#searchTable{border-collapse:separate;border-spacing:0;width:100%;min-width:100%}#searchTable th,#searchTable td{border:0;border-bottom:1px solid #dce4ec;border-right:1px solid #e7edf3;padding:9px 10px;max-width:460px;min-width:110px;white-space:normal}#searchTable th{z-index:1;background:#eaf0f6;box-shadow:0 1px 0 #dce4ec}#searchTable tbody tr:nth-child(even){background:#f6f9fc}#searchTable tbody tr:hover{background:#e8f1fa}#searchTable td.path-cell{min-width:300px;max-width:680px;width:52%;white-space:normal}.file-line{display:flex;gap:9px;align-items:flex-start}.file-icon{flex:0 0 32px;height:32px;display:grid;place-items:center;border-radius:5px;background:#65758a;color:#fff;font-size:10px;font-weight:700}.file-text{min-width:0;flex:1;overflow-wrap:anywhere}.file-name{font-size:15px;font-weight:650}.folder-path{font-size:12px;color:#526579;margin-top:3px;overflow-wrap:anywhere;white-space:pre-wrap}.sort-head{font:inherit;font-weight:650;padding:0;color:#24364a;background:none;border:0;text-align:left}.sort-head:disabled{opacity:1;cursor:default}.column-control{position:relative}.column-control summary{font-size:13px;border:1px solid #a9bacb;border-radius:5px;padding:5px 8px;background:#fff}.column-options{position:absolute;right:0;z-index:4;background:white;border:1px solid #a9bacb;box-shadow:0 4px 16px #153c6020;border-radius:6px;padding:10px;min-width:190px;max-height:250px;overflow:auto}.column-options label{display:block;font-size:13px;white-space:nowrap}.copy-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.copy-actions button{padding:2px 6px;font-size:11px}.copy-panel{margin:8px 0;padding:10px;border:1px solid #a9bacb;background:#f6f9fc;border-radius:6px}.copy-panel textarea{display:block;width:100%;font:13px/1.4 monospace;margin:5px 0}.notice-stale{color:#805400}.search-help{font-size:13px;color:#526579;margin:5px 0}.search-notice{font-size:13px}.sort-notice{font-size:13px;color:#526579;margin:4px 0}.diagnostic-block{margin-top:12px;padding-top:12px}#searchPanel[aria-busy=true]{cursor:progress}@media(max-width:650px){main{padding:10px}.panel{padding:12px}.result-scroll{max-height:60vh}.choice-line .field-label{width:100%}.source-list{gap:5px}.resultbar{align-items:flex-start}.pager .range{width:100%}.load-summary button{margin-left:0}}
-/* Ver.9: 収録データの最新更新日と取得状況 */
+/* Ver.10: 収録データの最新更新日と取得状況 */
 .header-meta{display:flex;align-items:baseline;justify-content:flex-end;gap:12px;flex-wrap:wrap;margin-left:auto}.latest-date{font-size:13px;color:#526579;font-variant-numeric:tabular-nums}.load-summary[data-state=info]{color:#245780}.file-info{color:#245780}#openHint{margin:3px 0 8px}#searchNotice{margin-bottom:3px}.info{color:#245780!important;border-color:#347ba8!important;background:#eff6fc!important}
-/* Ver.9: 条件変更時は前回の結果を保持し、操作のみ停止する。 */
+/* Ver.10: 条件変更時は前回の結果を保持し、操作のみ停止する。 */
 #searchResults.is-stale{opacity:.45;pointer-events:none;user-select:none;transition:opacity .12s ease}
 #searchNotice.notice-stale{background:#fff7e5;border-left:3px solid #bc871f;padding:8px 10px;border-radius:3px;color:#805400}
 .search-counts .previous-count{color:#805400}
 @media(prefers-reduced-motion:reduce){#searchResults.is-stale{transition:none}}
+/* Ver.10: 固定列と任意拡張子 */
+.other-extensions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 0 0 116px}.other-extensions label{font-size:13px;font-weight:600}.other-extensions input{font:inherit;font-size:14px;padding:5px 8px;border:1px solid #9cabbc;border-radius:5px;min-width:180px;max-width:100%;color:#24364a}.other-extensions .muted{font-size:12px}#searchTable th.ext-col,#searchTable td.ext-col{min-width:70px;max-width:90px;width:75px}#searchTable th.size-col,#searchTable td.size-col{min-width:90px;max-width:120px;width:100px}#searchTable td.size-col{text-align:right;font-variant-numeric:tabular-nums}#searchTable td.path-cell{width:auto;min-width:300px;max-width:680px}.file-icon.mail-icon svg{width:22px;height:22px}@media(max-width:650px){.other-extensions{padding-left:0}}
 </style>
 </head>
 <body>
 <main>
-<div class="topline"><h1>SharePoint ファイル横断検索</h1><div class="header-meta"><span id="latestDate" class="latest-date" hidden></span><span class="version">Ver.9</span></div></div>
+<div class="topline"><h1>SharePoint ファイル横断検索</h1><div class="header-meta"><span id="latestDate" class="latest-date" hidden></span><span class="version">Ver.10</span></div></div>
 <div id="loadSummary" class="load-summary" role="status"><span id="loadText">データを確認しています…</span><button id="refreshTop" class="secondary compact" type="button" disabled>データ再取得</button></div>
 <section class="panel" id="searchPanel" aria-busy="false">
 <div class="sectionline"><h2>検索条件</h2><div><button id="selectAll" type="button" class="secondary compact" disabled>すべて選択</button> <button id="selectNone" type="button" class="secondary compact" disabled>すべて解除</button></div></div>
@@ -64,7 +66,8 @@ main{padding:20px 24px}.panel{padding:16px 20px;margin:12px 0;box-shadow:0 2px 7
 <div class="filters">
 <div class="choice-line" id="periodChoices"><span class="field-label">最終更新日時</span><button type="button" data-period="all" aria-pressed="true" disabled>指定なし</button><button type="button" data-period="current" aria-pressed="false" disabled>今事務年度</button><button type="button" data-period="previous" aria-pressed="false" disabled>前事務年度</button><button type="button" data-period="older" aria-pressed="false" disabled>前々事務年度</button><button type="button" data-period="custom" aria-pressed="false" disabled>期間指定</button></div>
 <div class="date-range" id="dateRange" hidden><label>開始日 <input id="dateFrom" type="date" disabled></label><span>～</span><label>終了日 <input id="dateTo" type="date" disabled></label><span class="muted">日本時間・両端を含む（事務年度：7/1～翌6/30）</span></div>
-<div class="choice-line" id="typeChoices"><span class="field-label">ファイル形式</span><button type="button" data-type="all" aria-pressed="true" disabled>すべて</button><button type="button" data-type="Excel" aria-pressed="false" disabled>Excel</button><button type="button" data-type="Word" aria-pressed="false" disabled>Word</button><button type="button" data-type="PowerPoint" aria-pressed="false" disabled>PowerPoint</button><button type="button" data-type="PDF" aria-pressed="false" disabled>PDF</button><button type="button" data-type="画像" aria-pressed="false" disabled>画像</button><button type="button" data-type="その他" aria-pressed="false" disabled>その他</button></div></div>
+<div class="choice-line" id="typeChoices"><span class="field-label">ファイル形式</span><button type="button" data-type="all" aria-pressed="true" disabled>すべて</button><button type="button" data-type="Excel" aria-pressed="false" disabled>Excel</button><button type="button" data-type="Word" aria-pressed="false" disabled>Word</button><button type="button" data-type="PowerPoint" aria-pressed="false" disabled>PowerPoint</button><button type="button" data-type="PDF" aria-pressed="false" disabled>PDF</button><button type="button" data-type="メール" aria-pressed="false" disabled>メール</button><button type="button" data-type="画像" aria-pressed="false" disabled>画像</button><button type="button" data-type="その他" aria-pressed="false" disabled>その他</button></div>
+<div id="otherExtensionsRow" class="other-extensions" hidden><label for="otherExtensions">拡張子を指定</label><input id="otherExtensions" type="search" placeholder="例：csv txt zip html" disabled><span class="muted">空白区切りでOR検索（完全一致・先頭の . は省略可）。空欄ならその他の形式すべて。</span></div></div>
 <div class="actions search-actions"><button id="search" type="button" disabled>検索する</button><button id="clear" type="button" class="secondary" disabled>クリア</button><div class="search-counts" role="status" aria-live="polite"><span>検索対象行数<strong id="searchCount">—</strong></span><span><span id="hitLabel">該当件数</span><strong id="hitCount">—</strong></span></div></div>
 <p id="searchNotice" class="search-notice" role="status">データを確認しています…</p>
 <p id="openHint" class="muted" hidden>ファイル名をクリックして開きます。別タブで開く場合は右クリックから「新しいタブでリンクを開く」を選択してください。</p>
@@ -224,13 +227,21 @@ function unionCols(files){const cols=new Map();for(const f of files)for(const c 
 function utf8Size(s){let n=0;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);if(c<128)n++;else if(c<2048)n+=2;else if(c>=0xD800&&c<=0xDBFF&&s.charCodeAt(i+1)>=0xDC00&&s.charCodeAt(i+1)<=0xDFFF){n+=4;i++;}else n+=3;}return n;}
 const files=[],checks=new Map(),libraries=new Map();
 let pageSize=100,sortedRefs=null,sortMode='date-desc',hiddenColumns=new Set(),busy=false,searched=false,partialLoad=false,periodMode='all',selectedTypes=new Set();
-const sortFields=[['date','最終更新日時'],['name','ファイル名'],['path','ファイルパス'],['library','ライブラリ名'],['editor','最終更新者']];
+const sortFields=[['date','最終更新日時'],['name','ファイル名'],['path','ファイルパス'],['library','ライブラリ名'],['editor','最終更新者'],['extension','拡張子'],['size','サイズ_MiB']];
 const collator=new Intl.Collator('ja',{numeric:true,sensitivity:'base'});
 for(const [key,label] of sortFields)for(const dir of ['asc','desc']){const option=document.createElement('option');option.value=key+'-'+dir;option.textContent=label+'（'+(key==='date'?(dir==='asc'?'古い順':'新しい順'):(dir==='asc'?'昇順':'降順'))+'）';$('sortSelect').append(option);}
 {const opt=document.createElement('option');opt.value='none';opt.textContent='並べ替えなし（元の順序）';$('sortSelect').append(opt);$('sortSelect').value=sortMode;}
-const fileTypes={Excel:{ext:'xls xlsx xlsm xlsb xlt xltx xltm xla xlam',icon:'X',color:'#217346'},Word:{ext:'doc docx docm dot dotx dotm rtf',icon:'W',color:'#2859a5'},PowerPoint:{ext:'ppt pptx pptm pps ppsx ppsm pot potx potm',icon:'P',color:'#b7472a'},PDF:{ext:'pdf',icon:'PDF',color:'#b83232'},'画像':{ext:'png jpg jpeg gif bmp tif tiff webp svg heic ico',icon:'IMG',color:'#79579e'},'その他':{ext:'',icon:'FILE',color:'#65758a'}};
+const fileTypes={Excel:{ext:'xls xlsx xlsm xlsb xlt xltx xltm xla xlam',icon:'X',color:'#217346'},Word:{ext:'doc docx docm dot dotx dotm rtf',icon:'W',color:'#2859a5'},PowerPoint:{ext:'ppt pptx pptm pps ppsx ppsm pot potx potm',icon:'P',color:'#b7472a'},PDF:{ext:'pdf',icon:'PDF',color:'#b83232'},'メール':{ext:'msg',icon:'M',color:'#0078d4'},'画像':{ext:'png jpg jpeg gif bmp tif tiff webp svg heic ico',icon:'IMG',color:'#79579e'},'その他':{ext:'',icon:'FILE',color:'#65758a'}};
 const extMap=new Map();for(const [type,info] of Object.entries(fileTypes))for(const ext of info.ext.split(' ').filter(Boolean))extMap.set(ext,type);
-function fileType(name){const i=name.lastIndexOf('.');return i<0?'その他':extMap.get(name.slice(i+1).toLowerCase())||'その他';}
+function extensionKey(value){return normalize(value).trim().replace(/^\./,'');}
+function fileExtension(name){const i=name.lastIndexOf('.');return i<0?'':extensionKey(name.slice(i+1));}
+function fileType(name){return extMap.get(fileExtension(name))||'その他';}
+function customExtensions(){return [...new Set(normalize($('otherExtensions').value).trim().split(/\s+/).map(extensionKey).filter(Boolean))].sort();}
+function matchesFileType(name,cond){const ext=fileExtension(name),type=extMap.get(ext)||'その他';
+ // 入力がある「その他」は任意の拡張子を完全一致で指定できる。
+ if(type!=='その他'&&cond.types.has(type))return true;
+ return cond.types.has('その他')&&(cond.extensions.size?cond.extensions.has(ext):type==='その他');
+}
 let selectedFiles=[],searchable=[],displayCols=[],matchGroups=[],hitTotal=0,page=0;
 let highlightTerms={path:[],editor:[]};
 let lastSignature=null,lastNotice='',stale=false,copyEpoch=0;
@@ -239,7 +250,8 @@ function cell(tr,tag,text){const el=document.createElement(tag);el.textContent=S
 function fileRow(name,state,count='—',cols='—',size='—',elapsed='—',note='',cls=''){const tr=document.createElement('tr');[name,state,count,cols,size,elapsed,note].forEach((v,i)=>{const td=cell(tr,'td',v);if(i===1)td.className=cls;});$('fileBody').appendChild(tr);}
 function resetResults(){setStale(false);lastSignature=null;lastNotice='';copyEpoch++;$('openHint').hidden=true;searched=false;sortedRefs=null;$('copyPanel').hidden=true;$('copyStatus').textContent='';$('sortSelect').disabled=true;highlightTerms={path:[],editor:[]};matchGroups=[];hitTotal=0;page=0;$('searchResults').hidden=true;$('searchBody').replaceChildren();$('searchHeader').replaceChildren();$('hitCount').textContent='—';}
 // Python側のライブラリ名列からグループ化する。ファイル名には依存しない。
-const LIBRARY_COL='ライブラリ名', PATH_COL='ファイルパス', EDITOR_COL='最終更新者', DATE_COL='最終更新日時';
+const LIBRARY_COL='ライブラリ名', PATH_COL='ファイルパス', EDITOR_COL='最終更新者', DATE_COL='最終更新日時', EXT_COL='拡張子', SIZE_COL='サイズ_MiB';
+const RESULT_COLUMNS=[LIBRARY_COL,PATH_COL,EXT_COL,SIZE_COL,DATE_COL,EDITOR_COL];
 function classifyFile(f){
  const col=f.headers.indexOf(LIBRARY_COL);
  f.editorCol=f.headers.indexOf(EDITOR_COL);f.dateCol=f.headers.indexOf(DATE_COL);
@@ -248,7 +260,12 @@ function classifyFile(f){
  const name=decodeValue(f,0,col);
  if(!name.trim())throw new Error('ライブラリ名が空欄です。');
  for(let i=1;i<f.count;i++)if(decodeValue(f,i,col)!==name)throw new Error('1ファイルに複数のライブラリ名があります。Pythonでライブラリ別に分割してください。');
- f.library=name;
+ f.library=name;f.extCol=f.headers.indexOf(EXT_COL);f.sizeCol=f.headers.indexOf(SIZE_COL);
+}
+function rowExtension(f,i){const raw=f.extCol<0?'':decodeValue(f,i,f.extCol);return raw.trim()?raw:fileExtension(f.rows[i][f.target][1]);}
+function rowSize(f,i){return f.sizeCol<0?'':decodeValue(f,i,f.sizeCol);}
+function numericSize(f,i){const raw=normalize(rowSize(f,i)).trim();if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?(?:\s*mib)?$/.test(raw))return null;const n=Number(raw.replace(/,/g,'').replace(/\s*mib$/,''));return Number.isFinite(n)?n:null;
+
 }
 // 日本時間の日付を整数化する。時差が明示されていない時刻は日本時間とみなす。
 // ISO 8601 (Z/±hh:mm)、yyyy/mm/dd、yyyy-mm-dd、日本語年月日、秒以下にも対応。
@@ -298,7 +315,7 @@ function terms(v){
  return include.concat(exclude);
 }
 function matchesTerms(value,words){return words.every(t=>value.includes(t.text)!==t.exclude);}
-const conditionIds=['keyword','editor','dateFrom','dateTo'];
+const conditionIds=['keyword','editor','dateFrom','dateTo','otherExtensions'];
 const periodButtons=[...document.querySelectorAll('[data-period]')],typeButtons=[...document.querySelectorAll('[data-type]')];
 function setPeriod(mode){
  periodMode=mode;const now=new Date(Date.now()+9*3600000),year=now.getUTCFullYear()-(now.getUTCMonth()<6?1:0);
@@ -307,10 +324,10 @@ function setPeriod(mode){
  $('dateRange').hidden=mode==='all';for(const b of periodButtons)b.setAttribute('aria-pressed',String(b.dataset.period===mode));
  updateEnabled();
 }
-function updateEnabled(){const enabled=searchable.length>0&&!busy;for(const id of ['keyword','editor','search'])$(id).disabled=!enabled;for(const id of ['dateFrom','dateTo'])$(id).disabled=!enabled||periodMode!=='custom';for(const b of [...periodButtons,...typeButtons])b.disabled=!enabled;for(const c of checks.values())c.disabled=busy;for(const id of ['selectAll','selectNone','clear'])$(id).disabled=busy||!files.length;}
+function updateEnabled(){const enabled=searchable.length>0&&!busy;for(const id of ['keyword','editor','search'])$(id).disabled=!enabled;for(const id of ['dateFrom','dateTo'])$(id).disabled=!enabled||periodMode!=='custom';$('otherExtensions').disabled=!enabled||!selectedTypes.has('その他');for(const b of [...periodButtons,...typeButtons])b.disabled=!enabled;for(const c of checks.values())c.disabled=busy;for(const id of ['selectAll','selectNone','clear'])$(id).disabled=busy||!files.length;}
 // 比較対象は入力条件だけ。データ行・検索結果を再走査しない。
 function conditionSignature(){return JSON.stringify([
- ...conditionIds.map(id=>[$(id).value,$(id).validity.badInput]),periodMode,
+ ...conditionIds.filter(id=>id!=='otherExtensions').map(id=>[$(id).value,$(id).validity.badInput]),periodMode,selectedTypes.has('その他')?customExtensions():[],
  [...selectedTypes].sort(),[...checks].filter(([,c])=>c.checked).map(([name])=>name)
 ]);}
 function setStale(value){
@@ -337,10 +354,10 @@ function invalidate(){
  $('searchNotice').textContent=changed?'検索条件が変更されました。現在は前回の検索結果を表示しています。'+(searchable.length?'再検索してください。':'検索対象ライブラリを選択して再検索してください。'):lastNotice;
  $('openHint').hidden=changed||hitTotal===0;
 }
-function updateTypes(){for(const b of typeButtons)b.setAttribute('aria-pressed',String(b.dataset.type==='all'?!selectedTypes.size:selectedTypes.has(b.dataset.type)));}
+function updateTypes(){for(const b of typeButtons)b.setAttribute('aria-pressed',String(b.dataset.type==='all'?!selectedTypes.size:selectedTypes.has(b.dataset.type)));$('otherExtensionsRow').hidden=!selectedTypes.has('その他');updateEnabled();}
 function buildColumnOptions(){const el=$('columnOptions');el.replaceChildren();for(const c of displayCols){if(c.label===PATH_COL)continue;const l=document.createElement('label'),input=document.createElement('input');input.type='checkbox';input.checked=!hiddenColumns.has(c.key);input.addEventListener('change',()=>{if(input.checked)hiddenColumns.delete(c.key);else hiddenColumns.add(c.key);if(searched&&hitTotal&&!stale&&!busy)renderResults();});l.append(input,document.createTextNode(' '+c.label));el.append(l);}}
 
-function syncDisplayColumns(){displayCols=unionCols(selectedFiles).filter(c=>!['取得元JSON','データ行番号'].includes(c.label));buildColumnOptions();}
+function syncDisplayColumns(){displayCols=columnDefs(RESULT_COLUMNS,RESULT_COLUMNS.length);buildColumnOptions();}
 function prepare(){
  selectedFiles=files.filter(f=>checks.get(f.library)?.checked);searchable=selectedFiles;
  for(const f of files)if(!checks.get(f.library)?.checked)f.keys={};
@@ -386,7 +403,7 @@ function findMatches(f,cond){
  const crosses=cond.path.map(t=>t.text.includes('/'));
  const editorHits=cond.editor.length&&editor.dictionary?editor.values.map(v=>matchesTerms(v,cond.editor)):null;
  for(let i=0;i<f.count;i++){
-  if(cond.types.size&&!cond.types.has(fileType(f.rows[i][f.target][1])))continue;
+  if(cond.types.size&&!matchesFileType(f.rows[i][f.target][1],cond))continue;
   if(cond.dateActive){const d=k.dates[i];if(!d||d<cond.from||d>cond.to)continue;}
   if(cond.editor.length){if(editorHits?!editorHits[f.rows[i][f.editorCol]]:!matchesTerms(editor.values[i],cond.editor))continue;}
   if(cond.path.length){
@@ -408,18 +425,18 @@ function sortResults(){
  sortedRefs=null;if(!canSort()||sortMode==='none')return;
  const [field,dir]=sortMode.split('-'),sign=dir==='asc'?1:-1,refs=[];
  for(const group of matchGroups)for(const index of group.rows){const f=group.file,p=f.rows[index][f.target];let key;
-  if(field==='date')key=timeKey(decodeValue(f,index,f.dateCol));else if(field==='name')key=normalize(p[1]);else if(field==='path')key=normalize(f.folders[p[0]]+p[1]);else if(field==='library')key=normalize(f.library);else key=normalize(decodeValue(f,index,f.editorCol));
+  if(field==='date')key=timeKey(decodeValue(f,index,f.dateCol));else if(field==='name')key=normalize(p[1]);else if(field==='path')key=normalize(f.folders[p[0]]+p[1]);else if(field==='library')key=normalize(f.library);else if(field==='extension')key=extensionKey(rowExtension(f,index));else if(field==='size')key=numericSize(f,index);else key=normalize(decodeValue(f,index,f.editorCol));
   refs.push({f,index,key,order:refs.length});}
- refs.sort((a,b)=>{if(a.key===null||b.key===null)return a.key===b.key?a.order-b.order:a.key===null?1:-1;const cmp=field==='date'?a.key-b.key:collator.compare(a.key,b.key);return sign*cmp||a.order-b.order;});sortedRefs=refs;
+ refs.sort((a,b)=>{if(a.key===null||b.key===null)return a.key===b.key?a.order-b.order:a.key===null?1:-1;const cmp=field==='date'||field==='size'?a.key-b.key:collator.compare(a.key,b.key);return sign*cmp||a.order-b.order;});sortedRefs=refs;
 }
 function updateSortUI(){ $('sortSelect').disabled=!canSort();$('sortSelect').value=canSort()?sortMode:'none';$('sortNotice').hidden=hitTotal<=MAX_SORT_COUNT;$('sortNotice').textContent=hitTotal>MAX_SORT_COUNT?'検索結果が多いため、並べ替えできません。検索条件を追加して '+fmt(MAX_SORT_COUNT)+' 件以下に絞り込んでください（元のデータ順で表示）。':''; }
 function applySort(mode){if(!canSort()||busy||stale)return;sortMode=mode;sortResults();page=0;renderResults(true);}
 function sortHeader(tr,label,field){const th=cell(tr,'th','');if(!field){th.textContent=label;return th;}const b=document.createElement('button');b.type='button';b.className='sort-head';const active=canSort()&&sortMode.startsWith(field+'-');b.textContent=label+(active?(sortMode.endsWith('-asc')?' ▲':' ▼'):canSort()?' ↕':'');b.disabled=!canSort();if(active)th.setAttribute('aria-sort',sortMode.endsWith('-asc')?'ascending':'descending');b.addEventListener('click',()=>applySort(field+'-'+(active&&sortMode.endsWith('-asc')?'desc':'asc')));th.append(b);return th;}
 function paintSlice(el,text,ranges,offset){let pos=0;for(const [a,b] of ranges){const x=Math.max(0,a-offset),y=Math.min(text.length,b-offset);if(y<=x)continue;if(x>pos)el.append(document.createTextNode(text.slice(pos,x)));const m=document.createElement('mark');m.className='search-hit';m.textContent=text.slice(x,y);el.append(m);pos=y;}if(pos<text.length)el.append(document.createTextNode(text.slice(pos)));}
-function pathCell(tr,f,index){const [id,name]=f.rows[index][f.target],folder=f.folders[id],full=folder+name,td=cell(tr,'td','');td.className='path-cell';const line=document.createElement('div');line.className='file-line';const icon=document.createElement('span'),info=fileTypes[fileType(name)];icon.className='file-icon';icon.textContent=info.icon;icon.style.background=info.color;icon.setAttribute('aria-hidden','true');const wrap=document.createElement('div');wrap.className='file-text';const href=makeUrl(f,full),label=document.createElement(href?'a':'span');label.className='file-name';if(href){label.href=href;label.target='_blank';label.rel='noopener noreferrer';}label.title=full;const ranges=highlightRanges(full,highlightTerms.path);paintSlice(label,name,ranges,folder.length);const sub=document.createElement('div');sub.className='folder-path';paintSlice(sub,folder,ranges,0);wrap.append(label,sub);line.append(icon,wrap);td.append(line);}
+function pathCell(tr,f,index){const [id,name]=f.rows[index][f.target],folder=f.folders[id],full=folder+name,td=cell(tr,'td','');td.className='path-cell';const line=document.createElement('div');line.className='file-line';const icon=document.createElement('span'),info=fileTypes[fileType(name)];icon.className='file-icon';icon.textContent=info.icon;if(fileType(name)==='メール'){icon.classList.add('mail-icon');icon.textContent='';const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');svg.setAttribute('stroke','white');svg.setAttribute('stroke-width','1.8');svg.setAttribute('stroke-linejoin','round');const rect=document.createElementNS(svg.namespaceURI,'rect');rect.setAttribute('x','3');rect.setAttribute('y','5');rect.setAttribute('width','18');rect.setAttribute('height','14');rect.setAttribute('rx','2');const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d','M3 7l9 6 9-6');svg.append(rect,path);icon.append(svg);}icon.style.background=info.color;icon.setAttribute('aria-hidden','true');const wrap=document.createElement('div');wrap.className='file-text';const href=makeUrl(f,full),label=document.createElement(href?'a':'span');label.className='file-name';if(href){label.href=href;label.target='_blank';label.rel='noopener noreferrer';}label.title=full;const ranges=highlightRanges(full,highlightTerms.path);paintSlice(label,name,ranges,folder.length);const sub=document.createElement('div');sub.className='folder-path';paintSlice(sub,folder,ranges,0);wrap.append(label,sub);line.append(icon,wrap);td.append(line);}
 async function copyValue(value){if(!value||stale||busy)return;const epoch=++copyEpoch;$('copyStatus').textContent='';$('copyPanel').hidden=true;try{if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(value);if(epoch!==copyEpoch)return;$('copyStatus').textContent='コピーしました。';}catch(e){if(epoch!==copyEpoch)return;$('copyPanel').hidden=false;$('copyValue').value=value;$('copyValue').focus();$('copyValue').select();$('copyStatus').textContent='自動コピーできないため、選択した文字列を Ctrl+C でコピーしてください。';}}
 function addCopyButton(el,label,value){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=label;b.disabled=!value;b.addEventListener('click',()=>copyValue(value));el.append(b);}
-function renderRow(f,index,frag){const tr=document.createElement('tr');for(const c of displayCols){if(hiddenColumns.has(c.key)&&c.label!==PATH_COL)continue;const j=f.columnMap.get(c.key);if(j===f.target){pathCell(tr,f,index);continue;}const v=j===undefined?'':decodeValue(f,index,j);const td=cell(tr,'td','');if(j===f.editorCol)setHighlightedText(td,v,highlightTerms.editor);else td.textContent=v;}
+function renderRow(f,index,frag){const tr=document.createElement('tr');for(const c of displayCols){if(hiddenColumns.has(c.key)&&c.label!==PATH_COL)continue;const j=f.columnMap.get(c.key);if(j===f.target){pathCell(tr,f,index);continue;}const v=c.label===EXT_COL?rowExtension(f,index):c.label===SIZE_COL?rowSize(f,index):j===undefined?'':decodeValue(f,index,j);const td=cell(tr,'td','');if(c.label===EXT_COL)td.className='ext-col';if(c.label===SIZE_COL)td.className='size-col';if(j===f.editorCol)setHighlightedText(td,v,highlightTerms.editor);else td.textContent=v;}
  const folder=f.folders[f.rows[index][f.target][0]],full=decodeValue(f,index,f.target),td=cell(tr,'td',''),url=makeUrl(f,folder);addLink(td,url,url?'フォルダを開く':'—');const actions=document.createElement('div');actions.className='copy-actions';addCopyButton(actions,'パスコピー',full);addCopyButton(actions,'URLコピー',makeUrl(f,full));td.append(actions);frag.append(tr);}
 function renderPager(id,from,to){const el=$(id),pages=Math.max(1,Math.ceil(hitTotal/pageSize));el.replaceChildren();const range=document.createElement('span');range.className='range';range.textContent=fmt(from+1)+'～'+fmt(to)+' / '+fmt(hitTotal)+' 件';el.append(range);
  function go(p){if(stale||busy)return;page=Math.max(0,Math.min(p,pages-1));renderResults(true);}
@@ -428,7 +445,7 @@ function renderPager(id,from,to){const el=$(id),pages=Math.max(1,Math.ceil(hitTo
 function renderResults(scrollTop=false){
  const body=$('searchBody'),header=$('searchHeader');body.replaceChildren();header.replaceChildren();updateSortUI();
  $('copyPanel').hidden=true;$('copyStatus').textContent='';$('searchResults').hidden=hitTotal===0;if(!hitTotal)return;
- for(const c of displayCols){if(hiddenColumns.has(c.key)&&c.label!==PATH_COL)continue;if(c.label===PATH_COL){const th=sortHeader(header,'ファイル名','name');const sep=document.createElement('span');sep.textContent=' / ';th.append(sep);const b=document.createElement('button');b.type='button';b.className='sort-head';const active=canSort()&&sortMode.startsWith('path-');b.textContent='ファイルパス'+(active?(sortMode.endsWith('-asc')?' ▲':' ▼'):canSort()?' ↕':'');b.disabled=!canSort();b.addEventListener('click',()=>applySort('path-'+(active&&sortMode.endsWith('-asc')?'desc':'asc')));th.append(b);if(active)th.setAttribute('aria-sort',sortMode.endsWith('-asc')?'ascending':'descending');}else sortHeader(header,c.label,({[LIBRARY_COL]:'library',[EDITOR_COL]:'editor',[DATE_COL]:'date'})[c.label]);}cell(header,'th','保存先フォルダ');
+ for(const c of displayCols){if(hiddenColumns.has(c.key)&&c.label!==PATH_COL)continue;if(c.label===PATH_COL){const th=sortHeader(header,'ファイル名','name');const sep=document.createElement('span');sep.textContent=' / ';th.append(sep);const b=document.createElement('button');b.type='button';b.className='sort-head';const active=canSort()&&sortMode.startsWith('path-');b.textContent='ファイルパス'+(active?(sortMode.endsWith('-asc')?' ▲':' ▼'):canSort()?' ↕':'');b.disabled=!canSort();b.addEventListener('click',()=>applySort('path-'+(active&&sortMode.endsWith('-asc')?'desc':'asc')));th.append(b);if(active)th.setAttribute('aria-sort',sortMode.endsWith('-asc')?'ascending':'descending');}else {const th=sortHeader(header,c.label,({[LIBRARY_COL]:'library',[EDITOR_COL]:'editor',[DATE_COL]:'date',[EXT_COL]:'extension',[SIZE_COL]:'size'})[c.label]);if(c.label===EXT_COL)th.className='ext-col';if(c.label===SIZE_COL)th.className='size-col';}}cell(header,'th','保存先フォルダ');
  const from=page*pageSize,to=Math.min(from+pageSize,hitTotal),frag=document.createDocumentFragment();
  if(sortedRefs){for(let i=from;i<to;i++)renderRow(sortedRefs[i].f,sortedRefs[i].index,frag);}else{let base=0;for(const group of matchGroups){const end=base+group.rows.length;if(end>from&&base<to)for(let i=Math.max(0,from-base);i<Math.min(group.rows.length,to-base);i++)renderRow(group.file,group.rows[i],frag);base=end;if(base>=to)break;}}
  body.append(frag);renderPager('pagerTop',from,to);renderPager('pagerBottom',from,to);if(scrollTop)$('resultScroll').scrollTop=0;
@@ -438,7 +455,7 @@ async function searchPaths(){
  if(busy||!searchable.length)return;
  if(periodMode!=='all'&&periodMode!=='custom')setPeriod(periodMode);
  const rawFrom=$('dateFrom').value,rawTo=$('dateTo').value;
- const cond={path:terms($('keyword').value),editor:terms($('editor').value),dateActive:!!(rawFrom||rawTo),from:rawFrom?dayKey(rawFrom):0,to:rawTo?dayKey(rawTo):99991231,types:new Set(selectedTypes)};
+ const cond={path:terms($('keyword').value),editor:terms($('editor').value),dateActive:!!(rawFrom||rawTo),from:rawFrom?dayKey(rawFrom):0,to:rawTo?dayKey(rawTo):99991231,types:new Set(selectedTypes),extensions:new Set(selectedTypes.has('その他')?customExtensions():[])};
  if(searched)invalidate();
  if($('dateFrom').validity.badInput||$('dateTo').validity.badInput||(rawFrom&&!cond.from)||(rawTo&&!cond.to)||cond.from>cond.to){$('searchNotice').textContent='最終更新日時の開始日・終了日を確認してください（開始日 ≦ 終了日）。'+(stale?' 現在は前回の検索結果を表示しています。':'');return;}
  if(!cond.path.length&&!cond.editor.length&&!cond.dateActive&&!cond.types.size){$('searchNotice').textContent='ファイル名・フォルダ名、最終更新者、最終更新日時、ファイル形式のいずれかを指定してください。'+(stale?' 現在は前回の検索結果を表示しています。':'');return;}
